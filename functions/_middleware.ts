@@ -1,5 +1,6 @@
+/// <reference types="@cloudflare/workers-types" />
 /** Code d'accès sur Cloudflare Pages. La logique est dans acces/porte.ts. */
-import { porte, ENTETES_COMMUNES } from '../acces/porte';
+import { porte, ENTETES_COMMUNES } from '../acces/porte.js';
 
 interface Env { ACCESS_CODE?: string }
 

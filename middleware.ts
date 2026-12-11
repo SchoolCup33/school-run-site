@@ -1,9 +1,9 @@
-/** Code d'accès sur Vercel (Edge Middleware). La logique est dans acces/porte.ts.
+/** Code d'accès sur Vercel (Routing Middleware, moteur Node.js). La logique est dans acces/porte.ts.
  *  Renvoyer undefined laisse passer la requête vers le fichier statique ; les en-têtes
  *  de non-indexation sont ajoutés par vercel.json. */
-import { porte } from './acces/porte';
+import { porte } from './acces/porte.js';
 
-export const config = { matcher: ['/((?!_vercel/).*)'] };
+export const config = { runtime: 'nodejs', matcher: ['/((?!_vercel/).*)'] };
 
 /** Code utilisé en ligne tant que la variable ACCESS_CODE n'est pas définie dans Vercel.
  *  Pour le changer : modifier cette ligne et pousser, ou définir ACCESS_CODE dans Vercel. */
