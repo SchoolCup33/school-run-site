@@ -1,0 +1,24 @@
+---
+/* Page de rendu des trois images fixes (non publiée : le préfixe _ l'exclut du site).
+   Pour l'utiliser, renommez-la rendu-maquettes.astro le temps de la capture (voir scripts/capturer-maquettes.mjs). */
+import Base from '../layouts/Base.astro';
+const ids = ['lieu-centre', 'lieu-parc', 'lieu-club'];
+---
+<Base titre="Rendu des maquettes">
+  <div style="display:grid;gap:20px;padding:20px;background:#15181D">
+    {ids.map((id) => (
+      <figure data-maquette={id} style="margin:0;width:1600px;height:900px;background:#E6EAEE;position:relative">
+        <canvas hidden style="width:1600px;height:900px;display:block"></canvas>
+      </figure>
+    ))}
+  </div>
+  <script>
+    import { monterMaquette } from '../scripts/maquettes';
+    (async () => {
+      for (const f of document.querySelectorAll<HTMLElement>('[data-maquette]')) {
+        await monterMaquette(f, { fixe: true, largeur: 1600, hauteur: 900, pixelRatio: 1 });
+      }
+      document.body.dataset.pret = '1';
+    })();
+  </script>
+</Base>

@@ -1,0 +1,82 @@
+---
+import { site } from '../content/site';
+import Courbe from './Courbe.astro';
+const p = site.pourquoi;
+---
+<Courbe de="#15181D" vers="#FFD21F" />
+<section id="pourquoi" class="section pourquoi jaune" data-km="0.8" aria-labelledby="pourquoi-titre">
+  <div class="interieur">
+    <div class="grille">
+      <div class="c-7">
+        <p class="surtitre">{p.surtitre}</p>
+        <h2 id="pourquoi-titre" class="t-1">{p.titre}</h2>
+        <p class="corps grand texte">{p.texte}</p>
+        <p class="corps grand texte2">{p.texte2}</p>
+      </div>
+      <div class="c-5 figure">
+        <img class="grand-coureur" src="/img/coureur.webp" srcset="/img/coureur-600.webp 600h, /img/coureur.webp 1200h" width="832" height="1200" alt="" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section constat sombre" aria-labelledby="constat-titre">
+  <div class="interieur">
+    <div class="tete">
+      <p class="surtitre">{p.constatTitre}</p>
+      <h3 id="constat-titre" class="t-1">{p.constatPhrase}</h3>
+    </div>
+
+    <ul class="face" aria-label="School Cup et School Run, face à face">
+      {p.faceAFace.map((x, i) => (
+        <li class={`cote cote-${i}`}>
+          <figure class="vue">
+            <img src={`/img/${x.image}-1600.webp`} srcset={`/img/${x.image}-800.webp 800w, /img/${x.image}-1600.webp 1600w`} sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="900" alt={x.alt} loading="lazy" decoding="async" />
+          </figure>
+          <div class="bloc">
+            <p class="marque"><span>{x.marque}</span><span class="quand">{x.quand}</span></p>
+            <p class="chiffre">{x.chiffre}</p>
+            <p class="legende-chiffre">{x.legende}</p>
+            <p class="corps explication">{x.texte}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <p class="fin t-2">{p.fin}</p>
+  </div>
+</section>
+
+<style>
+  .pourquoi { padding-top: clamp(40px, 6vw, 96px); }
+  .pourquoi .grille { align-items: end; }
+  .texte { margin-top: 40px; max-width: 28em; }
+  .texte2 { margin-top: 24px; max-width: 28em; opacity: 0.8; }
+  .figure { display: none; }
+  .figure :global(.grand-coureur) { width: 100%; max-width: 470px; height: auto; margin-left: auto; display: block; color: var(--encre); }
+  @media (min-width: 720px) { .figure { display: block; } }
+
+  .constat .tete .t-1 { max-width: 9em; }
+  .face {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    margin-top: clamp(48px, 7vw, 96px);
+    background: var(--peinture);
+    border: 2px solid var(--peinture);
+  }
+  .cote { background: var(--encre); display: grid; }
+  .cote .vue { aspect-ratio: 16 / 9; }
+  .bloc { padding: 28px 24px 32px; }
+  .cote-1 .bloc { background: var(--jaune); color: var(--encre); }
+  .marque { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; font-family: var(--titre); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; font-size: 1.1rem; }
+  .marque .quand { font-family: var(--texte); font-weight: 600; text-transform: none; letter-spacing: 0; font-size: var(--t-petit); opacity: 0.7; }
+  .cote .chiffre { font-size: clamp(2.6rem, 1rem + 4.2vw, 5.4rem); margin-top: 18px; max-width: 7em; }
+  .legende-chiffre { margin-top: 12px; max-width: 22em; font-weight: 600; }
+  .explication { margin-top: 20px; max-width: 28em; opacity: 0.8; }
+  .fin { margin-top: clamp(56px, 8vw, 112px); max-width: 14em; }
+  @media (min-width: 900px) {
+    .face { grid-template-columns: 1fr 1fr; }
+    .bloc { padding: 32px 32px 40px; }
+  }
+</style>

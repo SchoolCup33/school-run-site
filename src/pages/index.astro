@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../content/site';
+import Depart from '../components/Depart.astro';
+import Film from '../components/Film.astro';
+import Pourquoi from '../components/Pourquoi.astro';
+import Running from '../components/Running.astro';
+import Format from '../components/Format.astro';
+import Bareme from '../components/Bareme.astro';
+import Journee from '../components/Journee.astro';
+import Annee from '../components/Annee.astro';
+import FeuilleDeRoute from '../components/FeuilleDeRoute.astro';
+import Metier from '../components/Metier.astro';
+import Qui from '../components/Qui.astro';
+import Arrivee from '../components/Arrivee.astro';
+---
+<Base>
+  <a class="visually-hidden" href="#pourquoi">Aller au contenu</a>
+  <p class="bandeau" role="status">{site.bandeau}</p>
+
+  <div class="page" data-page>
+    <div class="parcours" data-parcours aria-hidden="true">
+      <svg data-parcours-svg preserveAspectRatio="none"></svg>
+    </div>
+    <main>
+      <Depart />
+      <Film />
+      <Pourquoi />
+      <Running />
+      <Format />
+      <Bareme />
+      <Journee />
+      <Annee />
+      <FeuilleDeRoute />
+      <Metier />
+      <Qui />
+      <Arrivee />
+    </main>
+  </div>
+
+  <script type="application/json" data-navigation set:html={JSON.stringify(Object.fromEntries(site.navigation.map((n) => [n.id, n.label])))} />
+  <div class="borne" data-borne aria-live="off" aria-hidden="true">
+    <span class="km" data-borne-km>KM 0</span>
+    <span class="ou" data-borne-ou>Départ</span>
+    <span class="reste" data-borne-reste></span>
+  </div>
+  <p class="aide-presentation" data-aide-presentation>{site.presentation.aide}</p>
+
+  <script>
+    import { demarrer } from '../scripts/main';
+    demarrer();
+  </script>
+</Base>
+
+<style>
+  .page { position: relative; }
+  main { position: relative; z-index: 1; }
+</style>

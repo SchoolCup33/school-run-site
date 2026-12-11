@@ -1,0 +1,17 @@
+---
+/* Page de rendu du grand coureur (non publiée : le préfixe _ l'exclut du site). Voir scripts/capturer-coureur.mjs. */
+import Base from '../layouts/Base.astro';
+---
+<Base titre="Rendu du coureur">
+  <div style="padding:20px;background:#15181D">
+    <canvas data-coureur width="1200" height="1500" style="width:600px;height:750px;display:block"></canvas>
+  </div>
+  <script>
+    import { rendreCoureur } from '../scripts/rendu-coureur';
+    (async () => {
+      const c = document.querySelector<HTMLCanvasElement>('[data-coureur]')!;
+      await rendreCoureur(c, { largeur: 1200, hauteur: 1500, maillot: '#17A865', peau: '#D2A074', cheveux: '#2B1D14', numero: '2027', prenom: 'LÉA', queue: true });
+      document.body.dataset.pret = '1';
+    })();
+  </script>
+</Base>

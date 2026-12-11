@@ -1,0 +1,6 @@
+---
+import { site, type Statut } from '../content/site';
+interface Props { statut: Statut; classe?: string; texte?: string }
+const { statut, classe = '', texte } = Astro.props;
+---
+<span class={`statut statut-${statut} ${classe}`}>{texte ?? site.statuts[statut]}</span>

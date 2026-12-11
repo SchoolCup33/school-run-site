@@ -1,0 +1,54 @@
+---
+import { site } from '../content/site';
+import Courbe from './Courbe.astro';
+const a = site.arrivee;
+---
+<Courbe de="#24282F" vers="#FFD21F" miroir />
+<section id="arrivee" class="section arrivee jaune" data-km="5" aria-labelledby="arrivee-titre">
+  <div class="interieur">
+    <div class="damier" aria-hidden="true"></div>
+    <h2 id="arrivee-titre" class="t-depart phrase">{a.phrase}</h2>
+  </div>
+</section>
+
+<section class="section fin sombre compacte" aria-labelledby="contact-titre">
+  <div class="interieur grille">
+    <div class="c-6 contact">
+      <h3 id="contact-titre" class="surtitre">{a.contactTitre}</h3>
+      <p class="qui-contacter">
+        <strong class="nom">{a.contactNom}</strong>
+        <a class="lien courriel" href={`mailto:${a.contactEmail}`}>{a.contactEmail}</a>
+      </p>
+      <img class="logo-fin" src="/logo/school-run-jaune-blanc.png" width="900" height="549" alt="School Run" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="c-6 colophon">
+      <h3 class="surtitre">{a.sourcesTitre}</h3>
+      <ul class="sources">
+        {a.sources.map((s) => (
+          <li><strong>{s.sujet}.</strong> {s.source}</li>
+        ))}
+      </ul>
+      <p class="mentions">{a.mentions}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .arrivee { padding-top: clamp(40px, 6vw, 96px); }
+  .damier { margin-bottom: clamp(40px, 6vw, 80px); background: repeating-conic-gradient(var(--encre) 0 25%, var(--jaune) 0 50%) 0 0 / 16px 16px; height: 16px; }
+  .phrase { max-width: 9.5em; font-size: clamp(3.2rem, 1.8rem + 7.5vw, 10rem); }
+
+  .fin.compacte { padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(32px, 4vw, 56px); }
+  .fin .grille { row-gap: 40px; align-items: start; }
+  .contact { display: grid; gap: 20px; align-content: start; justify-items: start; }
+  .qui-contacter { display: grid; gap: 6px; margin-top: 8px; }
+  .nom { font-weight: 700; font-size: var(--t-corps); line-height: 1.3; }
+  .courriel { font-size: calc(var(--t-corps) * 1.2); font-weight: 600; }
+  .logo-fin { width: 120px; height: auto; margin-top: 8px; }
+
+  .colophon { display: grid; gap: 18px; align-content: start; }
+  .sources { display: grid; gap: 10px; font-size: var(--t-petit); color: var(--gris-clair); }
+  .sources strong { color: var(--peinture); }
+  .mentions { font-size: var(--t-petit); color: var(--gris-clair); margin-top: 8px; padding-top: 16px; border-top: 1px solid rgb(244 245 242 / 0.2); }
+</style>

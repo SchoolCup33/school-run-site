@@ -1,0 +1,20 @@
+---
+/**
+ * Une maquette 3D du lieu : image fixe rendue depuis la scène Three.js,
+ * remplacée par la scène vivante sur ordinateur quand WebGL est disponible
+ * et que l'utilisateur n'a pas demandé moins d'animations.
+ */
+interface Props { id: string; titre: string; classe?: string }
+const { id, titre, classe = '' } = Astro.props;
+---
+<figure class={`maquette ${classe}`} data-maquette={id}>
+  <img src={`/img/${id}-1600.webp`} srcset={`/img/${id}-800.webp 800w, /img/${id}-1600.webp 1600w`} sizes="(min-width: 1100px) 33vw, (min-width: 720px) 50vw, 100vw" width="1600" height="900" alt={`Maquette : ${titre}.`} loading="lazy" decoding="async" />
+  <canvas class="scene" hidden aria-hidden="true"></canvas>
+</figure>
+
+<style>
+  .maquette { position: relative; overflow: hidden; background: var(--ciel); aspect-ratio: 16 / 9; margin: 0; }
+  .maquette img, .maquette canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .maquette canvas { opacity: 0; transition: opacity 0.6s; }
+  .maquette.vivante canvas { opacity: 1; }
+</style>

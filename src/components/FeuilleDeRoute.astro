@@ -1,0 +1,42 @@
+---
+import { site } from '../content/site';
+const f = site.feuilleDeRoute;
+---
+<section id="feuille-de-route" class="section feuille" data-km="4.4" aria-labelledby="feuille-titre">
+  <div class="interieur">
+    <div class="tete">
+      <p class="surtitre">{f.surtitre}</p>
+      <h2 id="feuille-titre" class="t-1">{f.titre}</h2>
+    </div>
+    <ol class="etapes">
+      {f.etapes.map((e, i) => (
+        <li class="etape">
+          <span class="borne-km" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <p class="quand">{e.quand}</p>
+          <p class="texte">{e.texte}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .etapes { display: grid; grid-template-columns: 1fr; border-top: 2px solid var(--encre); }
+  .etape { display: grid; grid-template-columns: auto 1fr; column-gap: 20px; row-gap: 8px; padding: 24px 0; border-bottom: 2px solid var(--encre); align-items: start; }
+  .borne-km {
+    grid-row: 1 / 3;
+    font-family: var(--titre); font-weight: 900; font-size: 1.6rem; line-height: 1;
+    background: var(--jaune); border: 2px solid var(--encre); padding: 10px 10px 8px;
+    box-shadow: 0 2px 0 var(--encre);
+  }
+  .quand { font-family: var(--titre); font-weight: 900; text-transform: uppercase; font-size: var(--t-3); line-height: 0.95; }
+  .texte { color: #3d434b; max-width: 30em; }
+  @media (min-width: 900px) {
+    .etapes { grid-template-columns: repeat(4, 1fr); column-gap: 24px; border-top: 0; }
+    .etape { grid-template-columns: 1fr; border-bottom: 0; padding-top: 0; position: relative; }
+    .etape::before { content: ''; position: absolute; left: 0; right: -24px; top: 22px; height: 4px; background: var(--jaune); }
+    .etape:last-child::before { right: 0; }
+    .borne-km { grid-row: auto; justify-self: start; margin-bottom: 16px; position: relative; z-index: 1; }
+    .quand { min-height: 1.9em; }
+  }
+</style>

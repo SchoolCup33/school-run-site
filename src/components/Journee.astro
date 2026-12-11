@@ -1,0 +1,62 @@
+---
+import { site } from '../content/site';
+import Picto from './Picto.astro';
+const j = site.journee;
+---
+<section id="journee" class="section journee" data-km="3.8" aria-labelledby="journee-titre">
+  <div class="interieur">
+    <div class="tete">
+      <p class="surtitre">{j.surtitre}</p>
+      <h2 id="journee-titre" class="t-1">{j.titre}</h2>
+    </div>
+    <ol class="frise" aria-label="Les étapes de la journée">
+      {j.etapes.map((e, i) => (
+        <li class="etape">
+          <Picto id={e.picto} classe="repere" />
+          <p class="moment">{e.moment}</p>
+          <h3 class="t-3">{e.titre}</h3>
+          <p class="texte">{e.texte}</p>
+        </li>
+      ))}
+    </ol>
+    <figure class="vue fin">
+      <img src={`/img/${j.image}-1600.webp`} srcset={`/img/${j.image}-800.webp 800w, /img/${j.image}-1600.webp 1600w`} sizes="100vw" width="1600" height="900" alt={j.imageAlt} loading="lazy" decoding="async" />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .frise {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    position: relative;
+  }
+  .etape {
+    position: relative;
+    padding: 0 0 40px 76px;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .etape::before { content: ''; position: absolute; left: 26px; top: 0; bottom: 0; width: 4px; background: var(--jaune); }
+  .etape:last-child::before { bottom: auto; height: 20px; }
+  .etape :global(.repere) { position: absolute; left: 0; top: 0; }
+  .moment { font-size: var(--t-petit); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gris); }
+  .texte { color: #3d434b; max-width: 24em; }
+  .fin { margin-top: 32px; }
+  @media (min-width: 900px) {
+    .frise { grid-template-columns: repeat(4, 1fr); column-gap: 20px; row-gap: 48px; padding-top: 28px; }
+    .etape { padding: 84px 0 0; }
+    .etape .t-3 { min-height: 2.1em; }
+    .etape::before { left: 0; right: -20px; top: 0; bottom: auto; height: 4px; width: auto; }
+    .etape:last-child::before, .etape:nth-child(4)::before { right: 0; height: 4px; }
+    .etape :global(.repere) { top: -28px; }
+    .moment { font-size: 0.7rem; letter-spacing: 0.08em; }
+    .fin { margin-top: 64px; }
+  }
+  @media (min-width: 1360px) {
+    .frise { grid-template-columns: repeat(7, 1fr); }
+    .etape:nth-child(4)::before { right: -20px; }
+  }
+</style>

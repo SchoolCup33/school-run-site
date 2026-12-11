@@ -1,0 +1,64 @@
+---
+import { site } from '../content/site';
+const f = site.film;
+---
+<section id="film" class="section film sombre" data-km="0.3" aria-labelledby="film-titre">
+  <div class="interieur">
+    <h2 id="film-titre" class="visually-hidden">{f.titre}</h2>
+    <figure class="lecteur" data-lecteur>
+      <button type="button" class="affiche" data-lire>
+        <img src={f.affiche} width="1280" height="720" alt="" loading="lazy" decoding="async" />
+        <span class="jouer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor" /></svg>
+          <span class="texte-jouer">{f.lecture}</span>
+          <span class="duree">{f.duree}</span>
+        </span>
+      </button>
+      <video class="video" controls preload="none" playsinline poster={f.affiche} hidden data-src={f.src}></video>
+      <figcaption class="legende">
+        <p>{f.legende} <a class="lien" href="#bifurcations">{f.lienBifurcations}</a></p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .film { padding-top: 0; }
+  .lecteur { display: grid; gap: 24px; }
+  .affiche {
+    position: relative;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: var(--asphalte);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .affiche img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .affiche:hover img { transform: scale(1.015); }
+  .jouer {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--jaune);
+    color: var(--encre);
+    border: 2px solid var(--encre);
+    padding: 16px 22px 14px 18px;
+    font-family: var(--titre);
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(1.1rem, 0.8rem + 1.2vw, 1.7rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    box-shadow: 0 3px 0 var(--encre);
+  }
+  .jouer svg { width: 1.1em; height: 1.1em; }
+  .duree { font-family: var(--texte); font-weight: 600; font-size: 0.7em; letter-spacing: 0.06em; opacity: 0.8; }
+  .video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .legende { max-width: 44em; color: var(--gris-clair); font-size: var(--t-corps); }
+  .legende .lien { color: var(--peinture); }
+</style>

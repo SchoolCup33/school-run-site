@@ -1,0 +1,32 @@
+---
+/** Un coureur en pictogramme, dans le langage de la signalétique : aplats encre, un dossard blanc avec la bande de son lycée. */
+interface Props { bande?: string; classe?: string }
+const { bande = 'var(--lycee-1)', classe = '' } = Astro.props;
+---
+<svg class={`coureur-picto ${classe}`} viewBox="0 0 260 330" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="rotate(-10 130 165)">
+  <!-- tête -->
+  <circle cx="156" cy="44" r="23" fill="currentColor" stroke="none" />
+  <!-- bras arrière -->
+  <path d="M128 92 L86 112 L58 92" stroke-width="22" />
+  <!-- jambe arrière -->
+  <path d="M118 160 L74 206 L44 258" stroke-width="24" />
+  <rect x="22" y="250" width="40" height="16" rx="3" fill="currentColor" stroke="none" transform="rotate(-38 42 258)" />
+  <!-- torse -->
+  <path d="M130 70 L172 78 L160 168 L112 160 Z" fill="currentColor" stroke="none" />
+  <!-- dossard -->
+  <g transform="rotate(6 140 120)">
+    <rect x="120" y="100" width="42" height="38" fill="#F4F5F2" stroke="none" />
+    <rect x="120" y="100" width="42" height="8" fill={bande} stroke="none" />
+    <rect x="128" y="116" width="26" height="4" fill="currentColor" stroke="none" opacity="0.85" />
+    <rect x="132" y="126" width="18" height="3" fill="currentColor" stroke="none" opacity="0.5" />
+  </g>
+  <!-- jambe avant -->
+  <path d="M148 164 L204 194 L192 256" stroke-width="24" />
+  <rect x="176" y="252" width="42" height="16" rx="3" fill="currentColor" stroke="none" transform="rotate(8 197 260)" />
+  <!-- bras avant -->
+  <path d="M166 92 L208 112 L198 156" stroke-width="22" />
+  </g>
+  <!-- marquage au sol -->
+  <path d="M10 300 H250" stroke-width="4" stroke-dasharray="26 16" opacity="0.5" />
+</svg>

@@ -1,0 +1,54 @@
+---
+import { site } from '../content/site';
+import Statut from './Statut.astro';
+const m = site.metier;
+---
+<section id="metier" class="section metier sombre" data-km="4.7" aria-labelledby="metier-titre">
+  <div class="interieur">
+    <h2 id="metier-titre" class="t-2 titre-metier">{m.titre}</h2>
+    <div class="grille colonnes">
+      <div class="c-6 colonne">
+        <h3 class="surtitre">{m.apporteTitre}</h3>
+        <ul class="liste">
+          {m.apporte.map((x) => (
+            <li class="item">
+              <Statut statut="acquis" />
+              <div>
+                <p class="item-titre">{x.titre}</p>
+                {x.texte && <p class="item-texte">{x.texte}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="c-6 colonne">
+        <h3 class="surtitre">{m.chercheTitre}</h3>
+        <ul class="liste">
+          {m.cherche.map((x) => (
+            <li class="item">
+              <Statut statut="reflexion" texte="Recherché" />
+              <div>
+                <p class="item-titre">{x.titre}</p>
+                {x.texte && <p class="item-texte">{x.texte}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .titre-metier { max-width: 18em; margin-bottom: clamp(40px, 6vw, 80px); }
+  .colonnes { row-gap: 48px; }
+  .colonne .surtitre { margin-bottom: 20px; }
+  .liste { display: grid; gap: 2px; }
+  .item { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; padding: 18px 0; border-top: 1px solid rgb(244 245 242 / 0.2); }
+  .item :global(.statut) { margin-top: 2px; }
+  .item-titre { font-family: var(--titre); font-weight: 900; text-transform: uppercase; font-size: var(--t-3); line-height: 0.95; }
+  .item-texte { color: var(--gris-clair); margin-top: 8px; max-width: 30em; }
+  @media (max-width: 480px) {
+    .item { grid-template-columns: 1fr; gap: 10px; }
+  }
+</style>

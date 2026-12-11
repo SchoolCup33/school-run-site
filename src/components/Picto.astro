@@ -1,0 +1,57 @@
+---
+/** Pictogrammes de la journée, dessinés dans le langage de la signalétique : trait encre sur tuile jaune. */
+interface Props { id: string; classe?: string }
+const { id, classe = '' } = Astro.props;
+---
+<span class={`picto ${classe}`} aria-hidden="true">
+  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter">
+    {id === 'inscription' && (
+      <>
+        <rect x="15" y="6" width="18" height="36" />
+        <path d="M21 10h6" />
+        <path d="M19 24l4 4 7-8" stroke-width="3" />
+      </>
+    )}
+    {id === 'dossard' && (
+      <>
+        <rect x="9" y="11" width="30" height="26" fill="#fff" />
+        <path d="M9 11h30v6H9z" fill="currentColor" stroke="none" />
+        <path d="M16 27h4M22 27h4M28 27h4" stroke-width="3.4" />
+        <path d="M14 33h20" stroke-width="1.6" />
+      </>
+    )}
+    {id === 'village' && (
+      <>
+        <path d="M6 38L24 10l18 28z" />
+        <path d="M24 10v28" />
+        <path d="M18 38l6-12 6 12" />
+      </>
+    )}
+    {(id === 'filles' || id === 'garcons') && (
+      <>
+        <path d="M10 42V14h28v28" />
+        <path d="M6 14h36v8H6z" fill="currentColor" stroke="none" />
+        <text x="24" y="37" text-anchor="middle" font-family="'Big Shoulders Display', 'Arial Narrow', sans-serif" font-weight="900" font-size="18" fill="currentColor" stroke="none">{id === 'filles' ? '1' : '2'}</text>
+      </>
+    )}
+    {id === 'medaille' && (
+      <>
+        <path d="M17 6l7 12 7-12" />
+        <circle cx="24" cy="29" r="11" />
+        <circle cx="24" cy="29" r="4" fill="currentColor" stroke="none" />
+      </>
+    )}
+    {id === 'trophee' && (
+      <>
+        <path d="M15 8h18v12a9 9 0 0 1-18 0z" />
+        <path d="M15 11H8v4a7 7 0 0 0 7 6M33 11h7v4a7 7 0 0 1-7 6" />
+        <path d="M24 29v7M16 40h16" />
+      </>
+    )}
+  </svg>
+</span>
+
+<style>
+  .picto { display: inline-grid; place-items: center; width: 56px; height: 56px; background: var(--jaune); color: var(--encre); border: 2px solid var(--encre); box-shadow: 0 2px 0 var(--encre); }
+  .picto svg { width: 36px; height: 36px; }
+</style>

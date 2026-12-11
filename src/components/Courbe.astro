@@ -1,0 +1,10 @@
+---
+/** La courbe du film : deux aplats séparés par une vague. `de` est la couleur du haut, `vers` celle du bas. */
+interface Props { de: string; vers: string; miroir?: boolean }
+const { de, vers, miroir = false } = Astro.props;
+---
+<div class="courbe" style={`background:${vers}`} aria-hidden="true">
+  <svg viewBox="0 0 1440 180" preserveAspectRatio="none" style={miroir ? 'transform:scaleX(-1)' : ''}>
+    <path d="M0,0 H1440 V40 C1200,40 1120,150 860,150 C560,150 520,20 0,60 Z" fill={de} />
+  </svg>
+</div>

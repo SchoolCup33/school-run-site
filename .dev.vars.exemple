@@ -1,0 +1,2 @@
+# Copiez ce fichier en .dev.vars pour tester le code d'accès en local avec `npx wrangler pages dev dist`.
+ACCESS_CODE=changez-moi

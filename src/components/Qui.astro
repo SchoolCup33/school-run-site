@@ -1,0 +1,48 @@
+---
+import { site } from '../content/site';
+const q = site.qui;
+---
+<section id="qui" class="section qui asphalte" data-km="4.9" aria-labelledby="qui-titre">
+  <div class="interieur">
+    <figure class="vue">
+      <img src={`/img/${q.image}-1600.webp`} srcset={`/img/${q.image}-800.webp 800w, /img/${q.image}-1600.webp 1600w`} sizes="(min-width: 720px) 88vw, 100vw" width="1600" height="900" alt={q.imageAlt} loading="lazy" decoding="async" />
+      <img class="logo-cup" src="/logo/school-cup-blanc.svg" width="2683" height="1915" alt={q.logoAlt} loading="lazy" decoding="async" />
+    </figure>
+    <div class="bas">
+      <div class="texte">
+        <p class="surtitre">{q.surtitre}</p>
+        <h2 id="qui-titre" class="t-2">{q.titre}</h2>
+        <p class="corps grand">{q.texte}</p>
+      </div>
+      <ul class="saisons">
+        {q.saisons.map((s) => (
+          <li>
+            <span class="annee">{s.annee}</span>
+            <strong>{s.valeur}</strong>
+            <span class="legende">{s.legende}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vue { margin: 0; position: relative; aspect-ratio: 16 / 7; overflow: hidden; }
+  .vue > img:first-child { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
+  .logo-cup { position: absolute; right: clamp(16px, 3vw, 40px); bottom: clamp(14px, 2.5vw, 32px); width: clamp(90px, 10vw, 150px); height: auto; filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.5)); }
+  .bas { display: grid; gap: 32px; margin-top: clamp(32px, 5vw, 56px); align-items: end; }
+  .texte { display: grid; gap: 16px; }
+  .texte .corps { max-width: 30em; }
+  .saisons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .saisons li { border: 2px solid var(--jaune); padding: 16px 18px 18px; display: grid; gap: 4px; min-width: 0; }
+  .saisons li:last-child { border-style: dashed; }
+  .annee { font-size: var(--t-petit); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--jaune); }
+  .saisons strong { font-family: var(--titre); font-weight: 900; text-transform: uppercase; font-size: clamp(2rem, 1rem + 2.2vw, 3.4rem); line-height: 0.95; color: var(--peinture); }
+  .legende { color: var(--gris-clair); }
+  @media (min-width: 720px) {
+    .vue { aspect-ratio: 21 / 9; }
+    .bas { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); }
+  }
+  @media (max-width: 719px) { .vue { aspect-ratio: 4 / 3; } }
+</style>

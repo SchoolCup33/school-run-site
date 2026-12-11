@@ -1,0 +1,62 @@
+---
+import { site } from '../content/site';
+const r = site.running;
+---
+<section id="running" class="section running" data-km="1.3" aria-labelledby="running-titre">
+  <div class="interieur">
+    <div class="tete">
+      <h2 id="running-titre" class="t-1">{r.titre}</h2>
+    </div>
+    <ol class="bornes">
+      {r.chiffres.map((c, i) => (
+        <li class="borne-chiffre">
+          <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <p class={`valeur ${c.unite.length > 1 ? 'valeur-mot' : ''}`}>
+            <span class="chiffre">{c.chiffre}</span>
+            {c.unite && <span class="unite">{c.unite}</span>}
+          </p>
+          <p class="legende">{c.legende}</p>
+          <p class="source">{c.source}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="en-plus grand">{r.enPlus}</p>
+  </div>
+</section>
+
+<style>
+  .running { background: var(--peinture); }
+  .bornes {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 2px solid var(--encre);
+  }
+  .borne-chiffre {
+    position: relative;
+    padding: 28px 0 32px;
+    border-bottom: 2px solid var(--encre);
+    display: grid;
+    gap: 10px;
+  }
+  .num {
+    position: absolute; right: 0; top: 24px;
+    font-family: var(--titre); font-weight: 800; font-size: 1rem; letter-spacing: 0.1em;
+    background: var(--jaune); padding: 6px 8px 4px; border: 2px solid var(--encre);
+  }
+  .borne-chiffre { padding-top: 56px; }
+  .valeur { display: flex; align-items: baseline; gap: 0.12em; }
+  .valeur-mot { align-items: baseline; gap: 10px; }
+  .valeur-mot .unite { text-transform: none; font-weight: 800; font-size: clamp(1.4rem, 0.9rem + 1.6vw, 2.4rem); }
+  .valeur .chiffre { font-size: clamp(4.5rem, 3rem + 6vw, 8.5rem); }
+  .unite { font-family: var(--titre); font-weight: 800; text-transform: uppercase; font-size: clamp(1.6rem, 1rem + 2vw, 3rem); line-height: 1; }
+  .legende { font-weight: 600; max-width: 18em; font-size: calc(var(--t-corps) * 1.1); }
+  .source { font-size: var(--t-petit); color: var(--gris); }
+  .en-plus { margin-top: 48px; max-width: 30em; padding-left: 20px; border-left: 6px solid var(--jaune); }
+  @media (min-width: 720px) {
+    .bornes { grid-template-columns: 1fr 1fr; column-gap: 48px; }
+  }
+  @media (min-width: 1100px) {
+    .bornes { grid-template-columns: repeat(4, 1fr); column-gap: 32px; }
+    .borne-chiffre { padding-right: 16px; }
+  }
+</style>

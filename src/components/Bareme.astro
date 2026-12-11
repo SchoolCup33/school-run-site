@@ -1,0 +1,67 @@
+---
+import { site } from '../content/site';
+import Statut from './Statut.astro';
+import Podium from './Podium.astro';
+const b = site.bareme;
+---
+<section id="bareme" class="section bareme" data-km="2.4" aria-labelledby="bareme-titre">
+  <div class="interieur">
+    <div class="tete">
+      <p class="surtitre">{b.surtitre}</p>
+      <h2 id="bareme-titre" class="t-1">{b.titre}</h2>
+      <p class="corps grand texte">{b.texte}</p>
+    </div>
+
+    <div class="podiums">
+      <article class="carte individuel">
+        <h3 class="t-2">{b.individuel.titre}</h3>
+        <p class="corps">{b.individuel.texte}</p>
+        <div class="deux">
+          <figure>
+            <Podium type="coureurs" filles couleurs={['var(--lycee-7)', 'var(--lycee-4)', 'var(--lycee-2)']} />
+            <figcaption>{b.individuel.filles}</figcaption>
+          </figure>
+          <figure>
+            <Podium type="coureurs" couleurs={['var(--lycee-6)', 'var(--lycee-1)', 'var(--lycee-3)']} />
+            <figcaption>{b.individuel.garcons}</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="carte lycees">
+        <h3 class="t-2">{b.lycees.titre}</h3>
+        <p class="corps">{b.lycees.texte}</p>
+        <figure class="unique">
+          <Podium type="lycees" couleurs={['var(--lycee-5)', 'var(--lycee-1)', 'var(--lycee-3)']} />
+          <figcaption>{b.lycees.ensemble}</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <div class="note">
+      <Statut statut={b.note.statut} />
+      <p>{b.note.texte}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tete { max-width: 30em; }
+  .texte { margin-top: 28px; }
+  .podiums { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: clamp(48px, 7vw, 96px); align-items: stretch; }
+  .carte { border: 2px solid var(--encre); padding: 28px 24px 24px; display: grid; gap: 14px; grid-template-rows: auto auto 1fr; background: var(--peinture); }
+  .carte figure, .carte .deux { align-self: center; }
+  .carte .corps { max-width: 30em; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 12px; align-items: end; }
+  .deux figure { margin: 0; }
+  .deux :global(.podium) { width: 100%; height: auto; }
+  figure { margin: 0; }
+  figcaption { font-family: var(--titre); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; text-align: center; margin-top: 10px; font-size: var(--t-3); }
+  :global(.podium) { width: 100%; height: auto; display: block; }
+  .unique { margin-top: 12px; max-width: 460px; }
+  .note { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; margin-top: 40px; max-width: 48em; }
+  @media (min-width: 900px) {
+    .podiums { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .carte { padding: 36px 32px 32px; }
+  }
+</style>

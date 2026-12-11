@@ -1,0 +1,10 @@
+---
+/** Un dossard : bande de couleur, valeur en gras, légende. */
+interface Props { valeur: string; legende?: string; bande?: string; classe?: string; tag?: 'div' | 'li' | 'span' }
+const { valeur, legende, bande = 'var(--lycee-1)', classe = '', tag = 'div' } = Astro.props;
+const Tag = tag;
+---
+<Tag class={`dossard ${classe}`} style={`--bande:${bande}`}>
+  <span class="valeur">{valeur}</span>
+  {legende && <span class="legende">{legende}</span>}
+</Tag>

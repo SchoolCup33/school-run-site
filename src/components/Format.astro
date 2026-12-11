@@ -1,0 +1,193 @@
+---
+import { site, type Bifurcation } from '../content/site';
+import Statut from './Statut.astro';
+import Maquette from './Maquette.astro';
+const f = site.format;
+const b = site.bifurcations;
+
+const retenus = (c: Bifurcation): string[] =>
+  c.statut === 'acquis' && c.retenu ? (Array.isArray(c.retenu) ? c.retenu : [c.retenu]) : [];
+const estRetenu = (c: Bifurcation, id: string) => retenus(c).includes(id);
+const bandes = ['--lycee-1', '--lycee-5', '--lycee-3', '--lycee-6', '--lycee-7'];
+---
+<section id="format" class="section format ciel" data-km="1.8" aria-labelledby="format-titre">
+  <div class="interieur">
+    <div class="tete">
+      <p class="surtitre">{f.surtitre}</p>
+      <h2 id="format-titre" class="t-1">{f.titre}</h2>
+    </div>
+    <figure class="vue grande">
+      <img src={`/img/${f.image}-1600.webp`} srcset={`/img/${f.image}-800.webp 800w, /img/${f.image}-1600.webp 1600w`} sizes="100vw" width="1600" height="900" alt={f.imageAlt} loading="lazy" decoding="async" />
+    </figure>
+
+    <!-- A. Le socle -->
+    <div class="partie acte">
+      <div class="partie-tete">
+        <Statut statut="acquis" />
+        <h3 class="t-2">{f.acteTitre}</h3>
+        <p class="partie-intro">{f.acteIntro}</p>
+      </div>
+      <ul class="points">
+        {f.points.map((p, i) => (
+          <li class="point">
+            <span class="puce" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h4 class="t-3">{p.titre}</h4>
+              {p.texte && <p class="texte">{p.texte}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- B. Ce qui se discute -->
+    <div class="partie discussion" id="bifurcations">
+      <div class="partie-tete">
+        <Statut statut="reflexion" />
+        <h3 class="t-2">{f.discussionTitre}</h3>
+        <p class="partie-intro">{b.intro}</p>
+      </div>
+
+      <ol class="choix-liste">
+        {b.choix.map((c, idx) => {
+          const acquis = c.statut === 'acquis';
+          return (
+            <li class={`choix ${acquis ? 'choix-acquis' : ''} ${c.illustre ? 'choix-illustre' : ''}`} id={`choix-${c.id}`} data-choix={c.id} style={`--bande: var(${bandes[idx % bandes.length]})`}>
+              <div class="choix-tete">
+                <span class="numero" aria-hidden="true">{String(c.numero).padStart(2, '0')}</span>
+                <Statut statut={c.statut} />
+              </div>
+              <h4 class="t-2 question">{c.question}</h4>
+              {c.intro && <p class="corps choix-intro">{c.intro}</p>}
+              {c.invariant && <p class="invariant"><span class="invariant-puce" aria-hidden="true"></span>{c.invariant}</p>}
+
+              <p class="consigne">{acquis ? b.retenu : c.multiple ? b.plusieurs : b.optionsTitre}</p>
+              <ul class={`options ${c.illustre ? 'illustre' : ''} ${c.options.length <= 2 ? 'deux' : ''} ${c.options.some((o) => !o.texte && !o.pour) ? 'simples' : ''}`}>
+                {c.options.map((o) => {
+                  const ret = estRetenu(c, o.id);
+                  const replie = acquis && !ret;
+                  if (replie) return null;
+                  return (
+                    <li class={`option ${ret ? 'option-retenue' : ''} ${!o.texte && !o.pour ? 'option-simple' : ''}`} data-option={o.id}>
+                      {c.illustre && o.image && <Maquette id={o.image} titre={o.titre} classe="option-vue" />}
+                      <div class="option-corps">
+                        <span class="option-titre">{o.titre}</span>
+                        {o.texte && <span class="option-desc">{o.texte}</span>}
+                        {(o.pour || o.regarder) && (
+                          <span class="pour-contre">
+                            {o.pour && <span class="pour"><strong>Pour</strong>{o.pour}</span>}
+                            {o.regarder && <span class="regarder"><strong>À regarder</strong>{o.regarder}</span>}
+                          </span>
+                        )}
+                        {ret && <Statut statut="acquis" classe="option-statut" />}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              {acquis && c.options.some((o) => !estRetenu(c, o.id)) && (
+                <details class="autres">
+                  <summary>{b.autresOptions}</summary>
+                  <ul>
+                    {c.options.filter((o) => !estRetenu(c, o.id)).map((o) => (
+                      <li><strong>{o.titre}.</strong> {o.texte}</li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+
+              {c.jauges && (
+                <div class="jauges" aria-label="Deux vues du même sas">
+                  {c.jauges.map((j, k) => (
+                    <figure class="jauge" data-jauge={j.id}>
+                      <canvas class="sas" role="img" aria-label={j.legende} data-sas={j.valeur} data-seed={k + 11} width="800" height="440"></canvas>
+                      <figcaption>{j.legende}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+
+              {c.note && <p class="choix-note">{c.note}</p>}
+            </li>
+          );
+        })}
+      </ol>
+
+      <div class="a-venir">
+        <Statut statut={b.aVenir.statut} />
+        <div>
+          <h4 class="t-3">{b.aVenir.titre}</h4>
+          <p class="corps">{b.aVenir.texte}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grande { margin-bottom: clamp(40px, 5vw, 72px); }
+  .partie { display: grid; gap: 40px; padding-top: clamp(32px, 4vw, 56px); border-top: 3px solid var(--encre); }
+  .partie + .partie { margin-top: clamp(56px, 8vw, 120px); }
+  .partie-tete { display: grid; gap: 14px; justify-items: start; }
+  .partie-intro { max-width: 36em; color: #3d434b; }
+
+  /* A. le socle : une liste nette, à puces pleines */
+  .points { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--ciel-sombre); }
+  .point { display: grid; grid-template-columns: 2.6em 1fr; gap: 16px; padding: 28px 0 30px; border-bottom: 1px solid var(--ciel-sombre); align-items: start; }
+  .puce { display: inline-grid; place-items: center; width: 2.2em; height: 2.2em; background: var(--jaune); color: var(--encre); font-family: var(--titre); font-weight: 900; font-size: 0.9rem; letter-spacing: 0.04em; margin-top: 2px; }
+  .point .t-3 { line-height: 1; }
+  .point .texte { margin-top: 6px; color: #3d434b; }
+
+  /* B. en discussion : contour pointillé partout, pas de case à cocher */
+  .choix-liste { display: grid; gap: clamp(64px, 8vw, 120px); }
+  .choix { position: relative; padding-top: clamp(20px, 3vw, 32px); border-top: 2px dashed var(--gris); display: grid; gap: 18px; }
+  .choix::before { content: ''; position: absolute; left: 0; top: -2px; width: 72px; height: 8px; background: var(--bande); }
+  .choix-tete { display: flex; align-items: center; gap: 16px; }
+  .numero { font-family: var(--titre); font-weight: 800; letter-spacing: 0.1em; font-size: 1rem; color: var(--gris); }
+  .question { max-width: 14em; }
+  .choix-intro { color: #3d434b; }
+  .invariant { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; max-width: 36em; }
+  .invariant-puce { flex: none; width: 14px; height: 14px; margin-top: 0.35em; background: var(--jaune); }
+  .consigne { font-size: var(--t-petit); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gris); margin-top: 6px; }
+  .options { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .option { background: #fff; border: 2px dashed var(--gris); display: grid; }
+  .option-retenue { border: 2px solid var(--encre); box-shadow: 0 3px 0 var(--encre); }
+  .option-corps { display: grid; gap: 8px; padding: 18px 18px 20px; align-content: start; }
+  .option-titre { font-family: var(--titre); font-weight: 900; text-transform: uppercase; font-size: var(--t-3); line-height: 0.95; }
+  .option-simple .option-corps { padding: 14px 18px 15px; }
+  .option-simple .option-titre { font-family: var(--texte); font-weight: 600; text-transform: none; font-size: calc(var(--t-corps) * 1.05); line-height: 1.35; }
+  .option-desc { color: #3d434b; }
+  .pour-contre { display: grid; gap: 10px; margin-top: 6px; font-size: 0.95em; color: #3d434b; }
+  .pour-contre strong { display: block; font-family: var(--titre); font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; margin-bottom: 2px; color: var(--encre); }
+  .pour strong::before { content: ''; display: inline-block; width: 9px; height: 9px; background: var(--jaune); border: 1px solid var(--encre); margin-right: 8px; vertical-align: 0; }
+  .regarder strong::before { content: ''; display: inline-block; width: 9px; height: 9px; border: 1px dashed var(--encre); margin-right: 8px; vertical-align: 0; }
+  .option-statut { justify-self: start; margin-top: 4px; }
+  .choix-illustre .option { grid-template-rows: auto 1fr; }
+  :global(.option-vue) { aspect-ratio: 16 / 9; }
+
+  .autres { color: #3d434b; }
+  .autres summary { cursor: pointer; font-weight: 600; }
+  .autres ul { display: grid; gap: 8px; margin-top: 12px; padding-left: 16px; }
+
+  .jauges { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .jauge { background: #fff; color: var(--encre); border: 2px solid var(--encre); }
+  .sas { width: 100%; height: auto; display: block; background: #d9dde1; }
+  .jauge figcaption { font-size: var(--t-petit); font-weight: 600; padding: 10px 12px; border-top: 2px solid var(--encre); }
+  .choix-note { color: #3d434b; max-width: 36em; padding-left: 16px; border-left: 3px solid var(--jaune); }
+
+  .a-venir { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: flex-start; margin-top: clamp(40px, 5vw, 72px); padding-top: 28px; border-top: 2px dashed var(--gris); color: #3d434b; }
+  .a-venir .t-3 { margin-bottom: 8px; }
+
+  @media (min-width: 720px) {
+    .points { grid-template-columns: repeat(2, 1fr); column-gap: 40px; }
+    .options { grid-template-columns: repeat(2, 1fr); }
+    .jauges { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1100px) {
+    .points { grid-template-columns: repeat(3, 1fr); }
+    .options.illustre { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .options:not(.illustre):not(.deux) { grid-template-columns: repeat(3, 1fr); }
+    .options.simples:not(.illustre) { grid-template-columns: repeat(2, 1fr); max-width: 56em; }
+  }
+</style>
