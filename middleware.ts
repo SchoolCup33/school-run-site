@@ -10,7 +10,17 @@ export const config = { matcher: ['/((?!_vercel/).*)'] };
 const CODE_PAR_DEFAUT = 'schoolrun2027';
 
 export default async function middleware(request: Request): Promise<Response | undefined> {
-  const code = process.env.ACCESS_CODE || (process.env.VERCEL ? CODE_PAR_DEFAUT : undefined);
-  const refus = await porte(request, code);
-  return refus ?? undefined;
+  try {
+    const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
+    const code = env.ACCESS_CODE || CODE_PAR_DEFAUT;
+    const refus = await porte(request, code);
+    return refus ?? undefined;
+  } catch (e) {
+    // Diagnostic : affiche la cause plutôt qu'une page d'erreur Vercel muette.
+    const err = e as Error;
+    return new Response(`Erreur du contrôle d'accès : ${err?.message}\n\n${err?.stack ?? ''}`, {
+      status: 500,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
+    });
+  }
 }
